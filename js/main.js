@@ -761,12 +761,17 @@ const NEGOCIO = {
     if (escolha.piercing) msg += ` Também quero fazer ${textoPiercing(escolha.piercing)}.`;
     return msg;
   };
+  // em inglês ou espanhol a mensagem sai no idioma do site (js/idioma.js)
+  const noIdioma = () => (window.I18N && window.I18N.lang !== 'pt'
+    ? window.I18N.mensagem({ nome: NEGOCIO.nome, estilo: escolha.estilo, locais: locais3D.length ? locais3D : locaisChips, tamanho: escolha.tamanho, piercing: escolha.piercing })
+    : null);
   const atualizarOrc = (novo = '') => {
-    const msg = montarMensagem();
+    const outro = noIdioma();
+    const msg = outro ? outro.msg : montarMensagem();
     btnEnviar.href = `https://wa.me/${WHATS_TATTOO}?text=` + encodeURIComponent(msg);
     // destaca no texto o que a pessoa escolheu
     const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-    const termos = Object.entries(escolha).filter(([, v]) => v).map(([campo, v]) => {
+    const termos = outro ? outro.termos.map(({ campo, t }) => ({ t, novo: novo !== '' && escolha[campo] === novo })) : Object.entries(escolha).filter(([, v]) => v).map(([campo, v]) => {
       let t;
       if (campo === 'piercing') t = textoPiercing(v);
       else if (v === 'Ainda não sei') t = 'ainda não sei o estilo';
@@ -919,6 +924,8 @@ const NEGOCIO = {
     });
   });
   atualizarOrc();
+  // trocou o idioma: refaz a mensagem
+  document.addEventListener('idioma', () => atualizarOrc());
 
   // ---------- Aberto agora (horário de Brasília) ----------
   // Usa NEGOCIO.horario (lá no começo do arquivo). Lembre de trocar também a lista de horários no rodapé do index.html.

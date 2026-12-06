@@ -754,7 +754,8 @@ function criar() {
     camera.lookAt(0, altura, 0);
     const frente = Math.cos(giro) >= 0;
     const txt = frente ? 'Frente' : 'Costas';
-    if (vista.textContent !== txt) vista.textContent = txt;
+    // compara com o último texto escrito (o texto na tela pode estar traduzido)
+    if (vista.dataset.txt !== txt) { vista.dataset.txt = txt; vista.textContent = txt; }
   };
   const quadro = () => {
     raf = 0;
@@ -845,7 +846,7 @@ function criar() {
           const reg = acertar(ev.clientX, ev.clientY);
           if (reg !== passando) { passando = reg; pintar(); }
           const r = palco.getBoundingClientRect();
-          if (rotulo.textContent !== reg) rotulo.textContent = reg;
+          if (rotulo.dataset.txt !== reg) { rotulo.dataset.txt = reg; rotulo.textContent = reg; }
           rotulo.classList.toggle('on', !!reg);
           rotulo.style.transform = `translate(${ev.clientX - r.left + 14}px, ${ev.clientY - r.top + 14}px)`;
           if (!document.documentElement.classList.contains('cursor-ativo')) canvas.style.cursor = reg ? 'pointer' : 'grab';

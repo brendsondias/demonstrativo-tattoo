@@ -83,3 +83,11 @@ Página pronta para estúdio de tatuagem, piercing e sobrancelha. "Nanquim Studi
    As fotos de artistas, estilos, trabalhos e fachada vieram do Unsplash (licença Unsplash, uso livre).
    As pessoas das fotos NÃO são os artistas do estúdio: troque pelas fotos reais antes de publicar.
    Avaliações, nomes, endereço (Setor Bueno, Goiânia) e números também são fictícios.
+
+14. IDIOMAS (PORTUGUÊS, INGLÊS E ESPANHOL)
+   O botão com a bandeira, no topo, troca o site inteiro de idioma, inclusive o orçamento,
+   o corpo 3D e a mensagem que vai para o WhatsApp (sai no idioma escolhido).
+   Na primeira visita o site abre no idioma do aparelho da pessoa; depois lembra a escolha.
+   Link já num idioma: coloque ?lang=en (inglês), ?lang=es (espanhol) ou ?lang=pt no fim do endereço.
+   As traduções ficam em js/idioma.js, na lista TEXTOS: [português, inglês, espanhol].
+   Mudou um texto no index.html? Mude a linha dele lá também (o português precisa ser igual).

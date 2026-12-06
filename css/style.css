@@ -1212,3 +1212,33 @@ html.cursor-ativo .c3d__palco canvas { cursor: none; }
   .c3d__modelo button { padding: 7px 11px; font-size: 12px; }
   .c3d__ctrl > button { padding: 0 11px; }
 }
+
+/* ---------- Idioma (bandeiras no topo) ---------- */
+.idioma { position: relative; flex: none; }
+.idioma__atual {
+  height: 42px; padding: 0 12px 0 11px; border-radius: 999px; display: flex; align-items: center; gap: 7px;
+  background: rgba(236,232,225,.08); color: var(--osso); transition: background .25s;
+}
+.idioma__atual:hover, .idioma.aberto .idioma__atual { background: rgba(236,232,225,.16); }
+.idioma svg { width: 24px; height: 17px; border-radius: 3px; display: block; box-shadow: 0 0 0 1px rgba(255,255,255,.18); }
+.idioma__atual i {
+  width: 6px; height: 6px; border-right: 1.6px solid currentColor; border-bottom: 1.6px solid currentColor;
+  transform: translateY(-2px) rotate(45deg); transition: transform .3s var(--ease); opacity: .7;
+}
+.idioma.aberto .idioma__atual i { transform: translateY(1px) rotate(-135deg); }
+.idioma__menu {
+  position: absolute; top: calc(100% + 10px); left: 50%; z-index: 5;
+  display: flex; flex-direction: column; gap: 4px; padding: 6px; border-radius: 16px;
+  background: rgba(14,14,14,.96); border: 1px solid var(--linha);
+  box-shadow: 0 18px 40px rgba(0,0,0,.45);
+  opacity: 0; visibility: hidden; transform: translate(-50%, -6px) scale(.96); transform-origin: top center;
+  transition: opacity .2s, transform .25s var(--ease), visibility 0s .25s;
+}
+.idioma.aberto .idioma__menu { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition: opacity .2s, transform .25s var(--ease); }
+.idioma__menu button {
+  width: 46px; height: 36px; border-radius: 10px; display: grid; place-items: center;
+  transition: background .2s;
+}
+.idioma__menu button:hover { background: rgba(236,232,225,.1); }
+.idioma__menu button[aria-checked="true"] { background: rgba(255,59,46,.16); box-shadow: inset 0 0 0 1px var(--vermelho); }
+.idioma__menu svg { width: 28px; height: 20px; }
